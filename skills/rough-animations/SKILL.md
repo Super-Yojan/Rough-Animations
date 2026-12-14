@@ -161,7 +161,7 @@ for a dark slide or overlay use `.theme("dark").transparent()`.
 
 ## Themes
 `Stage::new(w, h).theme("dark")` sets the page colour and the default colours of lines, text, titles and captions
-together. Built in: `"light"` (the default) `"dark"` `"chalkboard"` `"blueprint"` `"sepia"` `"terminal"`. Some bring
+together. Built in: `"light"` (the default) `"dark"` `"one-dark"` `"one-light"` `"chalkboard"` `"blueprint"` `"sepia"` `"terminal"`. Some bring
 their own strokes (blueprint and terminal are drawn straight, chalkboard rougher); a later `.sketch(..)` overrides that.
 Make your own with `Theme::custom("#06283d", "#e0f2ff").title("#7dd3fc")` (page, then ink; also `.caption(c)` `.ink(c)`
 `.background(c)` `.sketch(s)`) and pass it to `.theme(..)`. Anything you colour yourself (`.fill`, `.stroke`, `.color`)

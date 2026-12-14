@@ -48,7 +48,7 @@ pub struct Spec {
     /// Data for editors (the studio keeps keyframes and scripts here). The engine ignores it.
     #[serde(default)]
     pub studio: Option<Value>,
-    /// A theme name: `light`, `dark`, `chalkboard`, `blueprint`, `sepia` or `terminal`.
+    /// A theme name: `light`, `dark`, `one-dark`, `one-light`, `chalkboard`, `blueprint`, `sepia` or `terminal`.
     #[serde(default)]
     pub theme: Option<String>,
     /// Page colour. Use `"transparent"` to let the page behind the canvas show.

@@ -5,7 +5,16 @@ use crate::world::style::Role;
 use tiny_skia::Color;
 
 /// Names of the built-in themes, for `Stage::theme("dark")` and [`Theme::by_name`].
-pub const NAMES: &[&str] = &["light", "dark", "chalkboard", "blueprint", "sepia", "terminal"];
+pub const NAMES: &[&str] = &[
+    "light",
+    "dark",
+    "one-dark",
+    "one-light",
+    "chalkboard",
+    "blueprint",
+    "sepia",
+    "terminal",
+];
 
 /// How a scene looks by default: the page colour plus the colours that lines, text, titles and
 /// captions take when you haven't chosen one yourself. Pick one with
@@ -57,6 +66,16 @@ impl Theme {
         Self::build("dark", "#101018", "#e8e8f0", "#c9c3ff", "#9a9ab0", None)
     }
 
+    /// Atom One Dark: slate-charcoal background with crisp light ink and sky-blue titles.
+    pub fn one_dark() -> Self {
+        Self::build("one-dark", "#282c34", "#bcc2cd", "#61afef", "#7f848e", None)
+    }
+
+    /// Atom One Light: clean light background with charcoal ink and blue titles.
+    pub fn one_light() -> Self {
+        Self::build("one-light", "#fafafa", "#383a42", "#2f67e0", "#696c77", None)
+    }
+
     /// A green classroom board with chalk-white lines, yellow titles and rougher strokes.
     pub fn chalkboard() -> Self {
         Self::build(
@@ -103,6 +122,8 @@ impl Theme {
         match name.trim().to_ascii_lowercase().as_str() {
             "light" => Some(Self::light()),
             "dark" => Some(Self::dark()),
+            "one-dark" => Some(Self::one_dark()),
+            "one-light" => Some(Self::one_light()),
             "chalkboard" => Some(Self::chalkboard()),
             "blueprint" => Some(Self::blueprint()),
             "sepia" => Some(Self::sepia()),
@@ -231,8 +252,8 @@ mod tests {
     }
 
     #[test]
-    fn there_are_six_built_in_themes_found_by_name() {
-        assert_eq!(NAMES.len(), 6);
+    fn there_are_eight_built_in_themes_found_by_name() {
+        assert_eq!(NAMES.len(), 8);
         for name in NAMES {
             let t = Theme::by_name(name).unwrap_or_else(|| panic!("{name} is listed but missing"));
             assert_eq!(&t.name, name);
